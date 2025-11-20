@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 @Entity
 @Table(name = "Genero")
 public class Genero {
@@ -15,7 +16,8 @@ public class Genero {
     @Column(name = "idGenero")
     private Integer idGenero;
 
-    @Column(name = "nombreGenero")
+    @NotBlank
+    @Column(name = "nombreGenero", nullable = false, unique = true, length = 20)
     private String nombreGenero;
 
     public Integer getIdGenero() {

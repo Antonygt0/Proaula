@@ -3,8 +3,6 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,29 +13,26 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "Postulacion")
 public class Postulacion {
-public enum EstadoPostulacion {
-    Pendiente,
-    Aceptado,
-    Rechazado
-    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idPostulacion")
     private Integer idPostulacion;
 
     @ManyToOne
-    @JoinColumn(name = "idUsuario")
+    @JoinColumn(name = "idUsuario", nullable = false)
     private Usuario usuario;
 
     @ManyToOne
-    @JoinColumn(name = "idPropuesta")
+    @JoinColumn(name = "idPropuesta", nullable = false)
     private Propuesta propuesta;
 
-    @Column(insertable = false, updatable = false)
+    @Column(name = "fechaPostulacion")
     private LocalDateTime fechaPostulacion;
 
-    @Enumerated(EnumType.STRING)
-    @Column(columnDefinition = "ENUM('Pendiente','Aceptado','Rechazado') default 'Pendiente'")
-    private EstadoPostulacion estado = EstadoPostulacion.Pendiente;
+    @ManyToOne
+    @JoinColumn(name = "idEstadoPost", nullable = false)
+    private EstadoPostulacion estadoPostulacion;
 
     public Integer getIdPostulacion() {
         return idPostulacion;
@@ -71,12 +66,12 @@ public enum EstadoPostulacion {
         this.fechaPostulacion = fechaPostulacion;
     }
 
-    public EstadoPostulacion getEstado() {
-        return estado;
+    public EstadoPostulacion getEstadoPostulacion() {
+        return estadoPostulacion;
     }
 
-    public void setEstado(EstadoPostulacion estado) {
-        this.estado = estado;
+    public void setEstadoPostulacion(EstadoPostulacion estadoPostulacion) {
+        this.estadoPostulacion = estadoPostulacion;
     }
 
 

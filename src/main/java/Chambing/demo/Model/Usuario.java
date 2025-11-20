@@ -1,5 +1,5 @@
 package Chambing.demo.Model;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -7,25 +7,55 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 @Entity
 @Table(name = "Usuario")
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idUsuario")
     private Integer idUsuario;
 
+    @Column(name = "documento", nullable = false, unique = true)
     private Integer documento;
-    private String tipoDocumento;
+
+    @ManyToOne
+    @JoinColumn(name = "idTipoDocumento", nullable = false)
+    private TipoDocumento tipoDocumento;
+
+    @NotBlank
+    @Column(name = "nombre", nullable = false, length = 50)
     private String nombre;
+
+    @NotBlank
+    @Column(name = "apellido", nullable = false, length = 50)
     private String apellido;
+
+    @Min(18)
+    @Column(name = "edad")
     private Integer edad;
-    private String contrasena;
 
     @ManyToOne
     @JoinColumn(name = "idGenero")
     private Genero genero;
+
+    @ManyToOne
+    @JoinColumn(name = "idDireccion")
+    private Direccion direccion;
+
+    @NotBlank
+    @Email
+    @Column(name = "email", nullable = false, unique = true, length = 100)
+    private String email;
+
+    @NotBlank
+    @Size(min = 4)
+    @Column(name = "contrasena", nullable = false, length = 50)
+    private String contrasena;
 
     public Integer getIdUsuario() {
         return idUsuario;
@@ -43,11 +73,11 @@ public class Usuario {
         this.documento = documento;
     }
 
-    public String getTipoDocumento() {
+    public TipoDocumento getTipoDocumento() {
         return tipoDocumento;
     }
 
-    public void setTipoDocumento(String tipoDocumento) {
+    public void setTipoDocumento(TipoDocumento tipoDocumento) {
         this.tipoDocumento = tipoDocumento;
     }
 
@@ -83,6 +113,22 @@ public class Usuario {
         this.genero = genero;
     }
 
+    public Direccion getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(Direccion direccion) {
+        this.direccion = direccion;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getContrasena() {
         return contrasena;
     }
@@ -90,6 +136,7 @@ public class Usuario {
     public void setContrasena(String contrasena) {
         this.contrasena = contrasena;
     }
+
 
 
 }
